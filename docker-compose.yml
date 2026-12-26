@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dino-catalog-postgres
+    environment:
+      POSTGRES_USER: dino_user
+      POSTGRES_PASSWORD: dino_pass
+      POSTGRES_DB: dinocatalog
+    ports:
+      - "5432:5432"
+    volumes:
+      - dino_pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+
+volumes:
+  dino_pgdata:

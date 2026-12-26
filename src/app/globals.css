@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #0c1015;
+  --bg-panel: #131922;
+  --bg-elevated: #1a222e;
+  --border-subtle: rgba(235, 224, 204, 0.11);
+  --accent-amber: #d99b43;
+  --accent-sage: #5ea37a;
+  --text-ivory: #f4efe6;
+  --text-muted: #9ba5b4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(217, 155, 67, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 10%, rgba(94, 163, 122, 0.06), transparent 35%);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Museum gallery parchment stage for paleoart & fossils */
+.specimen-stage {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f3eee3 72%, #e6dece 100%);
+}
