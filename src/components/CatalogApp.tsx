@@ -16,7 +16,7 @@ import {
   Check,
   MessageSquare,
 } from "lucide-react";
-import type { CatalogStats, Clade, Dinosaur } from "@/lib/types";
+import type { CatalogStats, Clade, Dinosaur, StorageMode } from "@/lib/types";
 import SpecimenModal from "./SpecimenModal";
 import CompareModal from "./CompareModal";
 import AddSpecimenModal from "./AddSpecimenModal";
@@ -26,6 +26,7 @@ interface Props {
   initialDinosaurs: Dinosaur[];
   initialClades: Clade[];
   initialStats: CatalogStats;
+  storageMode?: StorageMode;
 }
 
 const PERIOD_LABELS: Record<string, { uk: string; en: string }> = {
@@ -62,6 +63,7 @@ export default function CatalogApp({
   initialDinosaurs,
   initialClades,
   initialStats,
+  storageMode = "postgresql",
 }: Props) {
   const [lang, setLang] = useState<"uk" | "en">("en");
   const [viewMode, setViewMode] = useState<"grid" | "tree">("grid");
@@ -208,9 +210,22 @@ export default function CatalogApp({
                 <span className="font-display text-lg font-semibold tracking-tight text-stone-100">
                   DinoAtlas
                 </span>
-                <span className="hidden items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono-tech text-[11px] text-emerald-300 sm:inline-flex">
+                <span
+                  title={
+                    storageMode === "postgresql"
+                      ? "Connected to PostgreSQL"
+                      : "Running in built-in demo mode. Connect POSTGRES_URL or DATABASE_URL on Vercel for full persistence."
+                  }
+                  className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 font-mono-tech text-[11px] sm:inline-flex ${
+                    storageMode === "postgresql"
+                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      : "border-amber-500/35 bg-amber-500/15 text-amber-200"
+                  }`}
+                >
                   <Database className="h-3 w-3" />
-                  PostgreSQL · {stats.total_specimens}
+                  {storageMode === "postgresql"
+                    ? `PostgreSQL · ${stats.total_specimens}`
+                    : `Demo · ${stats.total_specimens}`}
                 </span>
               </div>
               <p className="text-[11px] text-stone-400">

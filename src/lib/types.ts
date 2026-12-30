@@ -1,6 +1,7 @@
 export type DinoOrder = "Saurischia" | "Ornithischia" | "Non-Dinosaur";
 export type GeologicalPeriod = "Permian" | "Triassic" | "Jurassic" | "Cretaceous";
 export type DietType = "Carnivore" | "Herbivore" | "Omnivore" | "Piscivore";
+export type StorageMode = "postgresql" | "demo";
 
 export interface Clade {
   id: number;

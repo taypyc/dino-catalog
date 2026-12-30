@@ -1,25 +1,17 @@
 import { NextResponse } from "next/server";
-import { query } from "@/lib/db";
+import { listClades } from "@/lib/catalog-service";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const { rows } = await query(`
-      SELECT
-        c.*,
-        COUNT(d.id)::int AS specimen_count
-      FROM clades c
-      LEFT JOIN dinosaurs d ON d.clade_id = c.id
-      GROUP BY c.id
-      ORDER BY c.sort_order ASC, c.id ASC
-    `);
-    return NextResponse.json({ clades: rows });
+    const data = await listClades();
+    return NextResponse.json(data);
   } catch (err) {
     console.error("GET /api/clades error:", err);
     return NextResponse.json(
-      { error: "Failed to load clades from PostgreSQL" },
+      { error: "Failed to load clades" },
       { status: 500 }
     );
   }

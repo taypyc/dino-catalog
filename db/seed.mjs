@@ -7,8 +7,18 @@ const { Pool } = pg;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const DATABASE_URL =
+  process.env.POSTGRES_URL_NON_POOLING ||
+  process.env.POSTGRES_URL ||
+  process.env.POSTGRES_PRISMA_URL ||
   process.env.DATABASE_URL ||
   "postgresql://dino_user:dino_pass@127.0.0.1:5432/dinocatalog";
+
+const isLocalHost =
+  DATABASE_URL.includes("127.0.0.1") || DATABASE_URL.includes("localhost");
+const useSsl =
+  process.env.PGSSLMODE !== "disable" &&
+  !DATABASE_URL.includes("sslmode=disable") &&
+  (!isLocalHost || DATABASE_URL.includes("sslmode=require"));
 
 const CLADES = [
   {
@@ -893,7 +903,10 @@ const INITIAL_NOTES = [
 ];
 
 async function seed() {
-  const pool = new Pool({ connectionString: DATABASE_URL });
+  const pool = new Pool({
+    connectionString: DATABASE_URL,
+    ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+  });
   const client = await pool.connect();
 
   try {
